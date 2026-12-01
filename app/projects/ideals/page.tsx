@@ -49,18 +49,23 @@ export default function IdealsPage() {
           </div>
 
           <div className="project-glass-card project-glass-image-card">
-            <div className="project-glass-image-placeholder">
-              <span>Atrium / Courtyard Render (Coming Soon)</span>
-            </div>
+            <img
+              src="/images/projects/ideals/atrium-mural-learning-stairs.jpg"
+              alt="IDEALS atrium render with a community mural, learning stairs, and exposed wood ceiling"
+              className="project-glass-image"
+              style={{ objectPosition: "30% center" }}
+            />
           </div>
         </section>
 
         {/* Net-Positive Energy & Smart Tech */}
         <section className="project-glass-section project-glass-grid-2">
           <div className="project-glass-card project-glass-image-card">
-            <div className="project-glass-image-placeholder">
-              <span>Systems / Microgrid Diagram (Coming Soon)</span>
-            </div>
+            <img
+              src="/images/projects/ideals/microgrid-energy-transactions.jpg"
+              alt="IDEALS microgrid diagram showing energy producing, participating, and consuming systems"
+              className="project-glass-image project-glass-image-contain"
+            />
           </div>
           <div className="project-glass-card">
             <div className="project-glass-content">

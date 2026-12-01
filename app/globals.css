@@ -5003,6 +5003,22 @@ body.navbar-animated .app-main > .hero-full:first-child {
   text-align: center;
 }
 
+.project-glass-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  border-radius: 1.5rem;
+}
+
+/* Diagrams with labels: show the whole image instead of cropping */
+.project-glass-image-contain {
+  object-fit: contain;
+  min-height: 0;
+  height: auto;
+}
+
 .project-glass-image-placeholder span {
   font-size: 0.9rem;
   font-weight: 700;
