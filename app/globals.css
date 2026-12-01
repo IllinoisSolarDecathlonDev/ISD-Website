@@ -3495,9 +3495,6 @@ body.navbar-animated .app-main > .hero-full:first-child {
   margin-top: 0.5rem;
 }
 
-.cta-button-row {
-  white-space: nowrap;
-}
 
 /* Section header (sponsor) */
 .section-header-sponsor {
@@ -3576,30 +3573,39 @@ body.navbar-animated .app-main > .hero-full:first-child {
   margin-bottom: 2.5rem;
 }
 
-/* Sponsor cards */
-.sponsor-card {
+/* Sponsor cards: two side by side, photo on top of each */
+.sponsor-card-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem 3rem;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 2.5rem;
   margin-bottom: 3.5rem;
 }
 
-@media (max-width: 900px) {
-  .sponsor-card {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    margin-bottom: 3rem;
-  }
-
-  .sponsor-card-image-right .sponsor-card-image-wrap,
-  .sponsor-card-image-left .sponsor-card-image-wrap {
-    order: -1;
+@media (max-width: 760px) {
+  .sponsor-card-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
+.sponsor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Fill the card height and push the list box and button to the bottom,
+   so both cards line up even when their intros differ in length. */
 .sponsor-card-content {
   min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sponsor-card-content .sponsor-card-highlight {
+  align-self: stretch;
+  margin-top: auto;
 }
 
 .sponsor-card-title {
@@ -3698,14 +3704,6 @@ body.navbar-animated .app-main > .hero-full:first-child {
   background-color: var(--accent-orange-soft);
 }
 
-/* CTA row (horizontal buttons) */
-.sponsor-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  margin-bottom: 4rem;
-}
-
 /* Why Sponsor Us */
 .sponsor-why {
   padding: 3rem 0;
@@ -3761,20 +3759,6 @@ body.navbar-animated .app-main > .hero-full:first-child {
   border-top: 1px solid var(--border-subtle);
 }
 
-.sponsor-trusted-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  margin: 0 0 0.5rem 0;
-}
-
-.sponsor-trusted-sub {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin: 0;
-}
-
 /* Final CTA strip (full-bleed) */
 .sponsor-final-cta {
   width: 100vw;
@@ -3812,17 +3796,6 @@ body.navbar-animated .app-main > .hero-full:first-child {
 .sponsor-final-cta-buttons .cta-button-primary:hover {
   background-color: #111;
   border-color: #111;
-  color: #fff;
-}
-
-.sponsor-final-cta-buttons .cta-button-secondary {
-  border-color: rgba(255, 255, 255, 0.7);
-  color: #fff;
-}
-
-.sponsor-final-cta-buttons .cta-button-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-color: #fff;
   color: #fff;
 }
 
