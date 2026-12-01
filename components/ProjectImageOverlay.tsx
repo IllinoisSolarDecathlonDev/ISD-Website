@@ -9,19 +9,24 @@ type ProjectImageOverlayProps = {
   children: ReactNode;
   /** Which side of the image the card overlaps on wide screens. The toggle sits on the other side. */
   cardSide?: "left" | "right";
+  /**
+   * CSS object-position for the image while the card is showing. It only matters when the
+   * card is taller than the image (narrow screens or zoomed in) and the image has to be cropped.
+   */
+  imagePosition?: string;
   className?: string;
 };
 
 /**
- * Full-width image with a glass text card overlapping it on wide screens.
- * A toggle fades the card away so the whole image can be seen.
- * Below 1200px the card stacks under the image and the toggle is hidden.
+ * Full-width image with a glass text card overlapping it at every screen width.
+ * A toggle fades the card away so the whole image can be seen uncropped.
  */
 export function ProjectImageOverlay({
   imageSrc,
   imageAlt,
   children,
   cardSide = "right",
+  imagePosition = "center",
   className = "",
 }: ProjectImageOverlayProps) {
   const [revealed, setRevealed] = useState(false);
@@ -31,7 +36,12 @@ export function ProjectImageOverlay({
     <div
       className={`project-image-overlay project-image-overlay-card-${cardSide}${revealed ? " is-revealed" : ""} ${className}`.trim()}
     >
-      <img src={imageSrc} alt={imageAlt} className="project-image-overlay-img" />
+      <img
+        src={imageSrc}
+        alt={imageAlt}
+        className="project-image-overlay-img"
+        style={{ objectPosition: imagePosition }}
+      />
 
       <button
         type="button"

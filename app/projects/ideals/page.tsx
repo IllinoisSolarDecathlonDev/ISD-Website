@@ -40,6 +40,7 @@ export default function IdealsPage() {
           <ProjectImageOverlay
             imageSrc="/images/projects/ideals/atrium-mural-learning-stairs.jpg"
             imageAlt="IDEALS atrium render with a community mural, learning stairs, and exposed wood ceiling"
+            imagePosition="30% center"
           >
             <div className="project-glass-content">
               <h2 className="project-glass-title">Passive Building & Biophilia</h2>
