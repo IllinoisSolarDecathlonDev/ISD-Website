@@ -11,7 +11,6 @@ type SponsorCardProps = {
   ctaHref: string;
   imageSrc?: string;
   imageAlt: string;
-  imageOnRight?: boolean;
   externalLink?: boolean;
 };
 
@@ -25,7 +24,6 @@ export function SponsorCard({
   ctaHref,
   imageSrc,
   imageAlt,
-  imageOnRight = false,
   externalLink = false,
 }: SponsorCardProps) {
   const imageBlock = (
@@ -74,20 +72,9 @@ export function SponsorCard({
       </div>
   );
   return (
-    <article
-      className={`sponsor-card ${imageOnRight ? "sponsor-card-image-right" : "sponsor-card-image-left"}`}
-    >
-      {imageOnRight ? (
-        <>
-          {contentBlock}
-          {imageBlock}
-        </>
-      ) : (
-        <>
-          {imageBlock}
-          {contentBlock}
-        </>
-      )}
+    <article className="sponsor-card">
+      {imageBlock}
+      {contentBlock}
     </article>
   );
 }

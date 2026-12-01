@@ -45,59 +45,43 @@ export default function BecomeSponsorPage() {
         {/* How to Get Involved */}
         <SectionHeader title="How to Get Involved" className="sponsor-section-header" />
 
-        {/* Product Donation card — left text, right image */}
-        <SponsorCard
-          title="Product Donation"
-          intro={productDonationIntro}
-          bodyParagraphs={productDonationBody}
-          highlightTitle="Ideal For:"
-          highlightItems={[
-            "Building technology companies",
-            "Photovoltaics & energy systems",
-            "Smart home & automation brands",
-            "Appliance & materials manufacturers",
-          ]}
-          ctaLabel="Download Product Sponsorship Packet"
-          ctaHref="https://drive.google.com/file/d/1_p9zKpkDrZa3JBsc3_37Z1F8cO3OsWLh/view"
-          imageSrc="/images/sponsors/productdonation.jpg"
-          imageAlt="Product Donation"
-          imageOnRight
-          externalLink
-        />
+        {/* Product Donation and Financial Support cards, side by side */}
+        <div className="sponsor-card-grid">
+          <SponsorCard
+            title="Product Donation"
+            intro={productDonationIntro}
+            bodyParagraphs={productDonationBody}
+            highlightTitle="Ideal For:"
+            highlightItems={[
+              "Building technology companies",
+              "Photovoltaics & energy systems",
+              "Smart home & automation brands",
+              "Appliance & materials manufacturers",
+            ]}
+            ctaLabel="Download Product Sponsorship Packet"
+            ctaHref="https://drive.google.com/file/d/1Xd5CeXc80A7bktaKDWn2-4e-8Zl0NB-_/view?usp=sharing"
+            imageSrc="/images/sponsors/productdonation.jpg"
+            imageAlt="Product Donation"
+            externalLink
+          />
 
-        {/* Financial Support card — left image, right text */}
-        <SponsorCard
-          title="Financial Support"
-          intro={financialSupportIntro}
-          bodyParagraphs={financialSupportBody}
-          highlightTitle="Funds Support:"
-          highlightItems={[
-            "Construction & materials",
-            "Student travel & competitions",
-            "Education & training",
-            "Operational costs",
-          ]}
-          ctaLabel="Download Financial Sponsorship Packet"
-          ctaHref="https://drive.google.com/file/d/1XUIUAnUxxIZWVdYqsfce14tttUI78_LU/view"
-          imageSrc="/images/sponsors/legoatshabitat.jpg"
-          imageAlt="Financial Support"
-          externalLink
-        />
-
-        {/* CTA button row */}
-        <div className="sponsor-cta-row">
-          <Link href="https://drive.google.com/file/d/1_p9zKpkDrZa3JBsc3_37Z1F8cO3OsWLh/view" target="_blank" rel="noopener noreferrer" className="cta-button cta-button-secondary cta-button-row">
-            Product Sponsorship
-          </Link>
-          <Link href="https://drive.google.com/file/d/1XUIUAnUxxIZWVdYqsfce14tttUI78_LU/view" target="_blank" rel="noopener noreferrer" className="cta-button cta-button-secondary cta-button-row">
-            Financial Sponsorship
-          </Link>
-          <Link href="/contact" className="cta-button cta-button-secondary cta-button-row">
-            Contact Us
-          </Link>
-          <Link href="/projects/beacon-house" className="cta-button cta-button-secondary cta-button-row">
-            Current Project
-          </Link>
+          <SponsorCard
+            title="Financial Support"
+            intro={financialSupportIntro}
+            bodyParagraphs={financialSupportBody}
+            highlightTitle="Funds Support:"
+            highlightItems={[
+              "Construction & materials",
+              "Student travel & competitions",
+              "Education & training",
+              "Operational costs",
+            ]}
+            ctaLabel="Download Financial Sponsorship Packet"
+            ctaHref="https://drive.google.com/file/d/1GjGr0noh3Hug3adQlZbkk6uWXDuj6KgN/view?usp=sharing"
+            imageSrc="/images/sponsors/legoatshabitat.jpg"
+            imageAlt="Financial Support"
+            externalLink
+          />
         </div>
 
         {/* Why Sponsor Us */}
@@ -127,15 +111,9 @@ export default function BecomeSponsorPage() {
           </div>
         </section>
 
-        {/* Trusted By (placeholder for logos) */}
-        <section className="sponsor-trusted" aria-labelledby="trusted-title">
-          <h2 id="trusted-title" className="sponsor-trusted-title">
-            Trusted By Industry Leaders
-          </h2>
-          <p className="sponsor-trusted-sub">
-            Past sponsors and partners.
-          </p>
-          <div style={{ marginTop: '2rem', display: 'flex', justifyContent: 'center' }}>
+        {/* Link to the full sponsors list */}
+        <section className="sponsor-trusted" aria-label="Our sponsors">
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Link 
               href="/sponsors/our-sponsors"
               style={{
@@ -175,9 +153,6 @@ export default function BecomeSponsorPage() {
           </h2>
           <div className="sponsor-final-cta-buttons">
             <CTAButton href="/contact?topic=sponsorship">Become a Sponsor</CTAButton>
-            <CTAButton href="/contact" variant="secondary">
-              Contact Us
-            </CTAButton>
           </div>
         </section>
       </div>
