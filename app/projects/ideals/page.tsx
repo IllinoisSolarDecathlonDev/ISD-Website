@@ -54,15 +54,12 @@ export default function IdealsPage() {
         </section>
 
         {/* Net-Positive Energy & Smart Tech */}
-        <section className="project-glass-section project-glass-grid-2">
-          <div className="project-glass-card project-glass-image-card">
-            <img
-              src="/images/projects/ideals/microgrid-energy-transactions.jpg"
-              alt="IDEALS microgrid diagram showing energy producing, participating, and consuming systems"
-              className="project-glass-image project-glass-image-contain"
-            />
-          </div>
-          <div className="project-glass-card">
+        <section className="project-glass-section">
+          <ProjectImageOverlay
+            imageSrc="/images/projects/ideals/microgrid-energy-transactions.jpg"
+            imageAlt="IDEALS microgrid diagram showing energy producing, participating, and consuming systems"
+            cardSide="left"
+          >
             <div className="project-glass-content">
               <h2 className="project-glass-title">Net-Positive Energy & Smart Tech</h2>
               <p className="project-glass-body">
@@ -72,7 +69,7 @@ export default function IdealsPage() {
                 Our integrated AI software dynamically adjusts HVAC and lighting based on real-time occupancy and weather forecasts. In grid disruptions, a 1200 kW battery sustains operations for 8 hours, while peer-to-peer blockchain technology allows the microgrid to sell excess energy back to the community.
               </p>
             </div>
-          </div>
+          </ProjectImageOverlay>
         </section>
 
         {/* Water, Materials & Education */}

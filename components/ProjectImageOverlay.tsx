@@ -7,6 +7,8 @@ type ProjectImageOverlayProps = {
   imageAlt: string;
   /** Content of the glass card laid over the image (usually a .project-glass-content block). */
   children: ReactNode;
+  /** Which side of the image the card overlaps on wide screens. The toggle sits on the other side. */
+  cardSide?: "left" | "right";
   className?: string;
 };
 
@@ -19,6 +21,7 @@ export function ProjectImageOverlay({
   imageSrc,
   imageAlt,
   children,
+  cardSide = "right",
   className = "",
 }: ProjectImageOverlayProps) {
   const [revealed, setRevealed] = useState(false);
@@ -26,7 +29,7 @@ export function ProjectImageOverlay({
 
   return (
     <div
-      className={`project-image-overlay${revealed ? " is-revealed" : ""} ${className}`.trim()}
+      className={`project-image-overlay project-image-overlay-card-${cardSide}${revealed ? " is-revealed" : ""} ${className}`.trim()}
     >
       <img src={imageSrc} alt={imageAlt} className="project-image-overlay-img" />
 
