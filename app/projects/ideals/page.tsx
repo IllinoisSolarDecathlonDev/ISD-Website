@@ -1,4 +1,5 @@
 import { ProjectHero } from "@/components/ProjectHero";
+import { ProjectImageOverlay } from "@/components/ProjectImageOverlay";
 import { ProjectVideo } from "@/components/ProjectVideo";
 
 export default function IdealsPage() {
@@ -35,8 +36,11 @@ export default function IdealsPage() {
         </section>
 
         {/* Biophilic & Passive Design */}
-        <section className="project-glass-section project-glass-grid-2">
-          <div className="project-glass-card">
+        <section className="project-glass-section">
+          <ProjectImageOverlay
+            imageSrc="/images/projects/ideals/atrium-mural-learning-stairs.jpg"
+            imageAlt="IDEALS atrium render with a community mural, learning stairs, and exposed wood ceiling"
+          >
             <div className="project-glass-content">
               <h2 className="project-glass-title">Passive Building & Biophilia</h2>
               <p className="project-glass-body">
@@ -46,16 +50,7 @@ export default function IdealsPage() {
                 Kinetic shades made of recycled aluminum provide adaptive afternoon shading on the north and west facades. The vertical fin shading pays an homage to UIC’s brutalist architectural legacy while breaking from the past to signal a more sustainable future.
               </p>
             </div>
-          </div>
-
-          <div className="project-glass-card project-glass-image-card">
-            <img
-              src="/images/projects/ideals/atrium-mural-learning-stairs.jpg"
-              alt="IDEALS atrium render with a community mural, learning stairs, and exposed wood ceiling"
-              className="project-glass-image"
-              style={{ objectPosition: "30% center" }}
-            />
-          </div>
+          </ProjectImageOverlay>
         </section>
 
         {/* Net-Positive Energy & Smart Tech */}

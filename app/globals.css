@@ -5019,6 +5019,97 @@ body.navbar-animated .app-main > .hero-full:first-child {
   height: auto;
 }
 
+/* Full-width image with an overlapping text card (components/ProjectImageOverlay.tsx).
+   Stacked below 1200px; overlaid with a show/hide toggle above it. */
+.project-image-overlay {
+  position: relative;
+}
+
+.project-image-overlay-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.5rem;
+}
+
+.project-image-overlay-card {
+  margin-top: 2rem;
+  height: auto;
+}
+
+.project-image-overlay-toggle {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .project-image-overlay-card {
+    position: absolute;
+    top: 50%;
+    right: 1.5rem;
+    width: min(48%, 480px);
+    margin-top: 0;
+    background: rgba(255, 255, 255, 0.88);
+    transform: translateY(-50%);
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0s;
+  }
+
+  .project-image-overlay-card:hover {
+    transform: translateY(-50%);
+  }
+
+  .project-image-overlay-card .project-glass-content {
+    padding: 2rem;
+    gap: 1rem;
+  }
+
+  .project-image-overlay-card .project-glass-body {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .project-image-overlay.is-revealed .project-image-overlay-card {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(1.5rem);
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+  }
+
+  .project-image-overlay-toggle {
+    display: inline-flex;
+    align-items: center;
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 2;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(15, 23, 42, 0.6);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .project-image-overlay-toggle:hover {
+    background: rgba(15, 23, 42, 0.8);
+  }
+
+  .project-image-overlay-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-image-overlay-card,
+  .project-image-overlay.is-revealed .project-image-overlay-card {
+    transition: none;
+  }
+}
+
 .project-glass-image-placeholder span {
   font-size: 0.9rem;
   font-weight: 700;
