@@ -3,6 +3,7 @@ type ProjectVideoProps = {
   youtubeId: string;
   /** Describes the video for screen readers; shown nowhere on the page. */
   title: string;
+  /** Optional visible heading above the video. Omit for no heading. */
   heading?: string;
 };
 
@@ -11,10 +12,10 @@ type ProjectVideoProps = {
  * Uses youtube-nocookie.com so YouTube doesn't set tracking cookies until the
  * visitor presses play.
  */
-export function ProjectVideo({ youtubeId, title, heading = "Project Video" }: ProjectVideoProps) {
+export function ProjectVideo({ youtubeId, title, heading }: ProjectVideoProps) {
   return (
     <section className="project-glass-section project-video-section">
-      <h2 className="project-glass-title project-video-heading">{heading}</h2>
+      {heading && <h2 className="project-glass-title project-video-heading">{heading}</h2>}
       <div className="project-video-frame">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}

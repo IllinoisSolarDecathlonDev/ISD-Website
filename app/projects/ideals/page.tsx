@@ -1,4 +1,5 @@
 import { ProjectHero } from "@/components/ProjectHero";
+import { ProjectImageOverlay } from "@/components/ProjectImageOverlay";
 import { ProjectVideo } from "@/components/ProjectVideo";
 
 export default function IdealsPage() {
@@ -35,8 +36,12 @@ export default function IdealsPage() {
         </section>
 
         {/* Biophilic & Passive Design */}
-        <section className="project-glass-section project-glass-grid-2">
-          <div className="project-glass-card">
+        <section className="project-glass-section">
+          <ProjectImageOverlay
+            imageSrc="/images/projects/ideals/atrium-mural-learning-stairs.jpg"
+            imageAlt="IDEALS atrium render with a community mural, learning stairs, and exposed wood ceiling"
+            imagePosition="30% center"
+          >
             <div className="project-glass-content">
               <h2 className="project-glass-title">Passive Building & Biophilia</h2>
               <p className="project-glass-body">
@@ -46,23 +51,16 @@ export default function IdealsPage() {
                 Kinetic shades made of recycled aluminum provide adaptive afternoon shading on the north and west facades. The vertical fin shading pays an homage to UIC’s brutalist architectural legacy while breaking from the past to signal a more sustainable future.
               </p>
             </div>
-          </div>
-
-          <div className="project-glass-card project-glass-image-card">
-            <div className="project-glass-image-placeholder">
-              <span>Atrium / Courtyard Render (Coming Soon)</span>
-            </div>
-          </div>
+          </ProjectImageOverlay>
         </section>
 
         {/* Net-Positive Energy & Smart Tech */}
-        <section className="project-glass-section project-glass-grid-2">
-          <div className="project-glass-card project-glass-image-card">
-            <div className="project-glass-image-placeholder">
-              <span>Systems / Microgrid Diagram (Coming Soon)</span>
-            </div>
-          </div>
-          <div className="project-glass-card">
+        <section className="project-glass-section">
+          <ProjectImageOverlay
+            imageSrc="/images/projects/ideals/microgrid-energy-transactions.jpg"
+            imageAlt="IDEALS microgrid diagram showing energy producing, participating, and consuming systems"
+            cardSide="left"
+          >
             <div className="project-glass-content">
               <h2 className="project-glass-title">Net-Positive Energy & Smart Tech</h2>
               <p className="project-glass-body">
@@ -72,7 +70,7 @@ export default function IdealsPage() {
                 Our integrated AI software dynamically adjusts HVAC and lighting based on real-time occupancy and weather forecasts. In grid disruptions, a 1200 kW battery sustains operations for 8 hours, while peer-to-peer blockchain technology allows the microgrid to sell excess energy back to the community.
               </p>
             </div>
-          </div>
+          </ProjectImageOverlay>
         </section>
 
         {/* Water, Materials & Education */}

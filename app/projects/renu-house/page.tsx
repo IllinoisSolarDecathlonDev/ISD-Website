@@ -1,5 +1,6 @@
 import { ProjectHero } from "@/components/ProjectHero";
 import { ProjectImageCarousel } from "@/components/ProjectImageCarousel";
+import { ProjectVideo } from "@/components/ProjectVideo";
 import {
   RENU_CAROUSEL_1_IMAGES,
   RENU_CAROUSEL_2_IMAGES,
@@ -23,6 +24,12 @@ export default function RenuHousePage() {
 
       {/* Main Content */}
       <div className="project-futuristic-main">
+        {/* Project Video */}
+        <ProjectVideo
+          youtubeId="YL1QNJHWokY"
+          title="Home Sweet Home: Illinois Solar Decathlon"
+        />
+
         {/* Core Principles */}
         <section className="project-glass-section">
           <div className="project-glass-card project-glass-card-large">

@@ -5003,6 +5003,149 @@ body.navbar-animated .app-main > .hero-full:first-child {
   text-align: center;
 }
 
+/* Full-width image with an overlapping text card (components/ProjectImageOverlay.tsx).
+   The image and card share one grid cell, so the frame is as tall as whichever is taller:
+   when the card is taller than the image (narrow screens or zoomed in), the image fills the
+   frame with object-fit: cover. "Show full image" takes the card out of the flow, so the frame
+   shrinks back to the image's own aspect ratio and the whole image shows uncropped. */
+.project-image-overlay {
+  position: relative;
+  display: grid;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.project-image-overlay > .project-image-overlay-img,
+.project-image-overlay > .project-image-overlay-card {
+  grid-area: 1 / 1;
+}
+
+.project-image-overlay-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-image-overlay-card {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  justify-self: end;
+  width: min(48%, 480px);
+  height: auto;
+  margin: 1.5rem;
+  background: rgba(255, 255, 255, 0.88);
+  transform: none;
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0s;
+}
+
+.project-image-overlay-card:hover {
+  transform: none;
+}
+
+.project-image-overlay-card .project-glass-content {
+  padding: 2rem;
+  gap: 1rem;
+}
+
+.project-image-overlay-card .project-glass-body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.project-image-overlay.is-revealed .project-image-overlay-card {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  height: fit-content;
+  margin: auto 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(1.5rem);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.project-image-overlay-toggle {
+  display: inline-flex;
+  align-items: center;
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(15, 23, 42, 0.6);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.project-image-overlay-toggle:hover {
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.project-image-overlay-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Card on the left: mirror the card, its fade direction, and the toggle */
+.project-image-overlay-card-left .project-image-overlay-card {
+  justify-self: start;
+}
+
+.project-image-overlay-card-left.is-revealed .project-image-overlay-card {
+  right: auto;
+  left: 0;
+  transform: translateX(-1.5rem);
+}
+
+.project-image-overlay-card-left .project-image-overlay-toggle {
+  left: auto;
+  right: 1.25rem;
+}
+
+/* Narrow screens (phones, or desktop zoomed in far): the card spans the frame
+   and starts below the toggle so the button never covers the title. */
+@media (max-width: 700px) {
+  .project-image-overlay-card,
+  .project-image-overlay-card-left .project-image-overlay-card {
+    justify-self: stretch;
+    width: auto;
+    margin: 4rem 1rem 1rem;
+  }
+
+  .project-image-overlay.is-revealed .project-image-overlay-card {
+    margin: auto 1rem;
+  }
+
+  .project-image-overlay-card .project-glass-content {
+    padding: 1.5rem;
+  }
+
+  .project-image-overlay-toggle {
+    top: 1rem;
+    left: 1rem;
+  }
+
+  .project-image-overlay-card-left .project-image-overlay-toggle {
+    right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-image-overlay-card,
+  .project-image-overlay.is-revealed .project-image-overlay-card {
+    transition: none;
+  }
+}
+
 .project-glass-image-placeholder span {
   font-size: 0.9rem;
   font-weight: 700;
