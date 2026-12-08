@@ -60,7 +60,7 @@ export default function BecomeSponsorPage() {
             ]}
             ctaLabel="Download Product Sponsorship Packet"
             ctaHref="https://drive.google.com/file/d/1Xd5CeXc80A7bktaKDWn2-4e-8Zl0NB-_/view?usp=sharing"
-            imageSrc="/images/sponsors/productdonation.jpg"
+            imageSrc="/images/sponsors/Product_sponsor.jpg"
             imageAlt="Product Donation"
             externalLink
           />
@@ -78,7 +78,7 @@ export default function BecomeSponsorPage() {
             ]}
             ctaLabel="Download Financial Sponsorship Packet"
             ctaHref="https://drive.google.com/file/d/1GjGr0noh3Hug3adQlZbkk6uWXDuj6KgN/view?usp=sharing"
-            imageSrc="/images/sponsors/legoatshabitat.jpg"
+            imageSrc="/images/sponsors/Financial_sponsor.jpg"
             imageAlt="Financial Support"
             externalLink
           />
