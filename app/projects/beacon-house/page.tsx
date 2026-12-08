@@ -232,6 +232,148 @@ function BeaconGallery() {
   );
 }
 
+// YouTube Short: youtube.com/shorts/CAVsTQdOq7Y
+const VIDEO_ID = "CAVsTQdOq7Y";
+// Cover shown before the video is played. Swap the src to change it;
+// a vertical photo fits best. position picks which part stays in frame.
+const VIDEO_COVER = {
+  src: "/images/projects/beacon-house/beacon-video-cover.jpg",
+  position: "center",
+};
+
+/**
+ * Vertical (9:16) video with our own cover image. YouTube's player only loads
+ * once the visitor presses play, then starts right away.
+ */
+function BeaconVideo() {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <div className="beacon-video-frame">
+      {playing ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?rel=0&autoplay=1&playsinline=1`}
+          title="BEACON Home video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      ) : (
+        <button
+          type="button"
+          className="beacon-video-cover"
+          onClick={() => setPlaying(true)}
+          aria-label="Play the BEACON Home video"
+        >
+          <img
+            src={VIDEO_COVER.src}
+            alt=""
+            style={{ objectPosition: VIDEO_COVER.position }}
+          />
+          <span className="beacon-video-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+          </span>
+          <span className="beacon-video-label">Watch the video</span>
+        </button>
+      )}
+
+      <style jsx>{`
+        .beacon-video-frame {
+          position: sticky;
+          top: 6rem;
+          aspect-ratio: 9 / 16;
+          border-radius: 1.25rem;
+          overflow: hidden;
+          background: #000;
+          box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+        }
+        .beacon-video-frame iframe,
+        .beacon-video-cover {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+        }
+        .beacon-video-cover {
+          padding: 0;
+          cursor: pointer;
+          background: #000;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 0.75rem;
+          padding-bottom: 2rem;
+        }
+        .beacon-video-cover img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.4s ease;
+        }
+        .beacon-video-cover::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0) 55%,
+            rgba(0, 0, 0, 0.65) 100%
+          );
+        }
+        .beacon-video-play,
+        .beacon-video-label {
+          position: relative;
+          z-index: 1;
+        }
+        .beacon-video-play {
+          width: 4.25rem;
+          height: 4.25rem;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.92);
+          color: var(--accent-orange, #e84a27);
+          display: grid;
+          place-items: center;
+          padding-left: 0.2rem;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+          transition: transform 0.2s ease;
+        }
+        .beacon-video-label {
+          color: #fff;
+          font-weight: 600;
+          font-size: 0.95rem;
+          text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+        }
+        .beacon-video-cover:hover img {
+          transform: scale(1.03);
+        }
+        .beacon-video-cover:hover .beacon-video-play,
+        .beacon-video-cover:focus-visible .beacon-video-play {
+          transform: scale(1.08);
+        }
+        .beacon-video-cover:focus-visible {
+          outline: 3px solid var(--accent-orange, #e84a27);
+          outline-offset: -3px;
+        }
+        @media (max-width: 899px) {
+          .beacon-video-frame {
+            position: relative;
+            top: auto;
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
+
 export default function BeaconHousePage() {
   return (
     <div className="project-futuristic-page">
@@ -247,33 +389,36 @@ export default function BeaconHousePage() {
 
       {/* Main Content */}
       <div className="project-futuristic-main">
-        {/* Community & Mission */}
+        {/* Community & Mission + Development & Construction, with the vertical video beside them */}
         <section className="project-glass-section">
-          <div className="project-glass-card project-glass-card-large">
-            <div className="project-glass-content">
-              <h2 className="project-glass-title">A New Direction for Community Impact</h2>
-              <p className="project-glass-body">
-                BEACON Home (Building Energy-Efficient Affordable Community-Oriented Neighborhoods) represents the latest housing initiative by Illinois Solar Decathlon following the indefinite cancellation of the Solar Decathlon Build Challenge.
-              </p>
-              <p className="project-glass-body">
-                In response, ISD redirected its focus toward direct community implementation in partnership with the Village of Rantoul and Habitat for Humanity, marking a transition toward sustained, place-based housing development beyond national competition cycles.
-              </p>
-            </div>
-          </div>
-        </section>
+          <div className="beacon-intro-grid">
+            <div className="beacon-intro-text">
+              <div className="project-glass-card project-glass-card-large">
+                <div className="project-glass-content">
+                  <h2 className="project-glass-title">A New Direction for Community Impact</h2>
+                  <p className="project-glass-body">
+                    BEACON Home (Building Energy-Efficient Affordable Community-Oriented Neighborhoods) represents the latest housing initiative by Illinois Solar Decathlon following the indefinite cancellation of the Solar Decathlon Build Challenge.
+                  </p>
+                  <p className="project-glass-body">
+                    In response, ISD redirected its focus toward direct community implementation in partnership with the Village of Rantoul and Habitat for Humanity, marking a transition toward sustained, place-based housing development beyond national competition cycles.
+                  </p>
+                </div>
+              </div>
 
-        {/* Development & Construction */}
-        <section className="project-glass-section">
-          <div className="project-glass-card project-glass-card-large">
-            <div className="project-glass-content">
-              <h2 className="project-glass-title">Development & Construction</h2>
-              <p className="project-glass-body">
-                The 1,700+ square-foot, three-bedroom, two-bath, all-electric residence has been completed in Rantoul, Illinois.
-              </p>
-              <p className="project-glass-body">
-                Construction began in early 2026 in coordination with Broeren-Russo Builders serving as the general contractor. The project was organized across specialized subteams responsible for architecture, photovoltaic and electrical systems, HVAC, water systems, site development, construction management, and lighting/appliances/home automation.
-              </p>
+              <div className="project-glass-card project-glass-card-large">
+                <div className="project-glass-content">
+                  <h2 className="project-glass-title">Development & Construction</h2>
+                  <p className="project-glass-body">
+                    The 1,700+ square-foot, three-bedroom, two-bath, all-electric residence has been completed in Rantoul, Illinois.
+                  </p>
+                  <p className="project-glass-body">
+                    Construction began in early 2026 in coordination with Broeren-Russo Builders serving as the general contractor. The project was organized across specialized subteams responsible for architecture, photovoltaic and electrical systems, HVAC, water systems, site development, construction management, and lighting/appliances/home automation.
+                  </p>
+                </div>
+              </div>
             </div>
+
+            <BeaconVideo />
           </div>
         </section>
 
@@ -319,6 +464,22 @@ export default function BeaconHousePage() {
       </div>
 
       <style jsx>{`
+        .beacon-intro-grid {
+          display: grid;
+          grid-template-columns: 1fr 340px;
+          gap: 2rem;
+          align-items: start;
+        }
+        .beacon-intro-text {
+          display: flex;
+          flex-direction: column;
+          gap: 2rem;
+        }
+        @media (max-width: 899px) {
+          .beacon-intro-grid {
+            grid-template-columns: 1fr;
+          }
+        }
         .beacon-gallery-section {
           display: flex;
           flex-direction: column;
