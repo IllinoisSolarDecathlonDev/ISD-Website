@@ -49,8 +49,8 @@ export default function HomePage() {
       <section className="hero-full">
         <div className="hero-full-image" style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <Image
-            src="/images/landing.jpg"
-            alt="Illinois Solar Decathlon house with solar arrays"
+            src="/images/landing-beacon.jpg"
+            alt="The Illinois Solar Decathlon Beacon House, with solar panels on its roof"
             fill
             priority
             className="hero-full-bg"
